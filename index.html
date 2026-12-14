@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sport & Aréna Radar</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root { --bg: #0f172a; --panel: #1e293b; --card: #273549; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 12px 18px; background: var(--panel); border-bottom: 1px solid #334155; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, button { background: var(--card); color: var(--text); border: 1px solid #475569; border-radius: 6px; padding: 6px 10px; font-size: 0.85rem; }
+    button.active { background: var(--accent); color: #0f172a; font-weight: 600; border-color: var(--accent); }
+    main { flex: 1; display: grid; grid-template-columns: 390px 1fr; overflow: hidden; }
+    #list { overflow-y: auto; padding: 12px; background: var(--panel); border-right: 1px solid #334155; display: flex; flex-direction: column; gap: 10px; }
+    #map { width: 100%; height: 100%; }
+    .card { background: var(--card); border-radius: 8px; padding: 10px 12px; cursor: pointer; border-left: 4px solid var(--accent); transition: transform 0.1s; }
+    .card:hover { transform: translateX(3px); }
+    .card h3 { margin: 4px 0; font-size: 0.95rem; }
+    .meta { font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+    .b-rep { background: #dc2626; } .b-cz { background: #2563eb; } .b-club { background: #7c3aed; } .b-arena { background: #d97706; } .b-tourn { background: #059669; }
+    .status { font-size: 0.78rem; color: var(--muted); }
+    @media (max-width: 850px) { main { grid-template-columns: 1fr; grid-template-rows: 50vh 1fr; } #list { order: 2; } #map { order: 1; } }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sport & Aréna Radar</h1>
+    <div id="updated" class="status">Načítání dat...</div>
+  </div>
+  <div class="controls">
+    <button id="scopeRegion" class="active">V okruhu</button>
+    <button id="scopeAll">Vše (+ Svět / TV)</button>
+    <select id="centerMode">
+      <option value="region">Střed: Tábor (285 km)</option>
+      <option value="home">Střed: Rokycany</option>
+    </select>
+    <label class="status">Rádius: <span id="radVal">285</span> km
+      <input id="radiusSlider" type="range" min="50" max="400" step="5" value="285" />
+    </label>
+    <select id="catFilter">
+      <option value="ALL">Všechny kategorie</option>
+      <option value="Reprezentace">Reprezentace</option>
+      <option value="Český klub">Viktorka / Indiáni</option>
+      <option value="Klub">Světové kluby</option>
+      <option value="Hala / Aréna">Velké haly</option>
+      <option value="Velký turnaj">Velké turnaje</option>
+    </select>
+    <input id="searchBox" type="search" placeholder="Hledat tým, město, sport..." />
+    <input id="dateFrom" type="date" />
+    <input id="dateTo" type="date" />
+  </div>
+</header>
+
+<main>
+  <section id="list"></section>
+  <div id="map"></div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const COLORS = { "Reprezentace": "#ef4444", "Český klub": "#3b82f6", "Klub": "#a855f7", "Hala / Aréna": "#f59e0b", "Velký turnaj": "#10b981" };
+  const BADGES = { "Reprezentace": "b-rep", "Český klub": "b-cz", "Klub": "b-club", "Hala / Aréna": "b-arena", "Velký turnaj": "b-tourn" };
+
+  let state = {
+    scope: "region",
+    centerMode: "region",
+    radiusKm: 285,
+    regionCenter: { name: "Tábor", lat: 49.4144, lon: 14.6578 },
+    home: { name: "Rokycany", lat: 49.7428, lon: 13.5946 },
+    events: []
+  };
+
+  const map = L.map("map").setView([49.55, 14.3], 7);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+  const markersLayer = L.layerGroup().addTo(map);
+  let radiusCircle = null;
+
+  function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
+    return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+  }
+
+  function activeCenter() {
+    return state.centerMode === "home" ? state.home : state.regionCenter;
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return iso || "";
+    return iso.length <= 10
+      ? d.toLocaleDateString("cs-CZ", { dateStyle: "medium" })
+      : d.toLocaleString("cs-CZ", { dateStyle: "medium", timeStyle: "short" });
+  }
+
+  function render() {
+    const c = activeCenter();
+    if (radiusCircle) map.removeLayer(radiusCircle);
+    radiusCircle = L.circle([c.lat, c.lon], {
+      radius: state.radiusKm * 1000,
+      color: "#38bdf8",
+      weight: 2,
+      fillColor: "#38bdf8",
+      fillOpacity: 0.08
+    }).addTo(map);
+
+    const cat = document.getElementById("catFilter").value;
+    const q = document.getElementById("searchBox").value.trim().toLowerCase();
+    const dFrom = document.getElementById("dateFrom").value;
+    const dTo = document.getElementById("dateTo").value;
+
+    markersLayer.clearLayers();
+    const listEl = document.getElementById("list");
+    listEl.innerHTML = "";
+
+    const filtered = state.events.filter(ev => {
+      const dist = (ev.lat != null && ev.lon != null) ? haversine(c.lat, c.lon, ev.lat, ev.lon) : null;
+      ev._distActive = dist;
+      ev._distHome = (ev.lat != null && ev.lon != null) ? haversine(state.home.lat, state.home.lon, ev.lat, ev.lon) : null;
+      if (state.scope === "region" && (dist === null || dist > state.radiusKm)) return false;
+      if (cat !== "ALL" && ev.category !== cat) return false;
+      if (dFrom && ev.date.slice(0, 10) < dFrom) return false;
+      if (dTo && ev.date.slice(0, 10) > dTo) return false;
+      if (q && !`${ev.title} ${ev.city} ${ev.venue} ${ev.sport} ${ev.team_or_tag}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="status">Žádné akce neodpovídají zvoleným filtrům. Zkuste přepnout na „Vše (+ Svět / TV)“.</div>`;
+      return;
+    }
+
+    filtered.forEach(ev => {
+      const color = COLORS[ev.category] || "#38bdf8";
+      const datePretty = formatDate(ev.date);
+      let marker = null;
+
+      if (ev.lat != null && ev.lon != null) {
+        marker = L.circleMarker([ev.lat, ev.lon], { radius: 8, fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.9 })
+          .bindPopup(`<b>${ev.title}</b><br>${datePretty}<br>${ev.venue || ""} (${ev.city || ""})<br>Z Rokycan: ${ev._distHome} km` +
+            (ev.url ? `<br><a href="${ev.url}" target="_blank" rel="noopener">Detail akce</a>` : ""))
+          .addTo(markersLayer);
+      }
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.style.borderLeftColor = color;
+      card.innerHTML = `
+        <div><span class="badge ${BADGES[ev.category] || ""}">${ev.category}</span> <span class="status">${ev.sport || ""}</span></div>
+        <h3>${ev.title}</h3>
+        <div class="meta">
+          <span>📅 ${datePretty}</span>
+          <span>📍 ${ev.city || ev.venue || "Neznámé místo"}</span>
+          ${ev._distHome !== null ? `<span>🚗 ${ev._distHome} km z Rokycan</span>` : ""}
+        </div>`;
+      card.onclick = () => {
+        if (marker) { map.setView([ev.lat, ev.lon], 9); marker.openPopup(); }
+      };
+      listEl.appendChild(card);
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("data/events.json?t=" + Date.now());
+      if (!res.ok) throw new Error("No data file yet");
+      const data = await res.json();
+      state.events = data.events || [];
+      document.getElementById("updated").textContent =
+        `Aktualizováno: ${new Date(data.updated_at).toLocaleString("cs-CZ")} • Celkem akcí: ${state.events.length}`;
+    } catch {
+      document.getElementById("updated").textContent = "Ukázkový režim (zatím neproběhlo první spuštění sběru dat)";
+      state.events = [
+        { title: "HC Škoda Plzeň – extraliga (ukázka)", date: "2026-12-18T17:30:00Z", category: "Český klub", sport: "Hokej", city: "Plzeň", venue: "LOGSPEED CZ Aréna", lat: 49.7405, lon: 13.3728 },
+        { title: "OKTAGON 100 – O2 arena (ukázka)", date: "2026-12-29T18:00:00Z", category: "Hala / Aréna", sport: "MMA", city: "Praha", venue: "O2 arena", lat: 50.1048, lon: 14.4936 },
+        { title: "Světový pohár v biatlonu (ukázka)", date: "2027-01-21T17:00:00Z", category: "Reprezentace", sport: "Biatlon", city: "Nové Město na Moravě", venue: "Vysočina Arena", lat: 49.5784, lon: 16.0532 },
+        { title: "Arsenal – Premier League (ukázka)", date: "2026-12-26T16:00:00Z", category: "Klub", sport: "Fotbal", city: "London", venue: "Emirates Stadium", lat: 51.5549, lon: -0.1084 }
+      ];
+    }
+    render();
+  }
+
+  document.getElementById("scopeRegion").onclick = (e) => {
+    state.scope = "region";
+    e.target.classList.add("active");
+    document.getElementById("scopeAll").classList.remove("active");
+    map.setView([activeCenter().lat, activeCenter().lon], 7);
+    render();
+  };
+  document.getElementById("scopeAll").onclick = (e) => {
+    state.scope = "all";
+    e.target.classList.add("active");
+    document.getElementById("scopeRegion").classList.remove("active");
+    map.setView([45, 5], 3);
+    render();
+  };
+  document.getElementById("centerMode").onchange = (e) => {
+    state.centerMode = e.target.value;
+    state.radiusKm = state.centerMode === "home" ? 340 : 285;
+    document.getElementById("radiusSlider").value = state.radiusKm;
+    document.getElementById("radVal").textContent = state.radiusKm;
+    map.setView([activeCenter().lat, activeCenter().lon], 7);
+    render();
+  };
+  document.getElementById("radiusSlider").oninput = (e) => {
+    state.radiusKm = Number(e.target.value);
+    document.getElementById("radVal").textContent = state.radiusKm;
+    render();
+  };
+  ["catFilter", "searchBox", "dateFrom", "dateTo"].forEach(id =>
+    document.getElementById(id).addEventListener("input", render)
+  );
+  init();
+</script>
+</body>
+</html>
