@@ -92,6 +92,17 @@ def make_id(title: str, date_str: str, category: str) -> str:
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
+def extract_json_object(text: str) -> dict:
+    clean = text.strip()
+    if clean.startswith("```"):
+        clean = clean.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    start = clean.find("{")
+    end = clean.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        clean = clean[start : end + 1]
+    return json.loads(clean)
+
+
 def fetch_espn_clubs(config: dict, geo_cache: dict) -> list[dict]:
     events = []
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -228,10 +239,8 @@ Zprávy:
         if "candidates" not in body:
             print(f"[Gemini AI] Neočekávaná odpověď API: {body}")
             return []
-        text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
-        if text.startswith("```"):
-            text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-        extracted = json.loads(text).get("events", [])
+        text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
+        extracted = extract_json_object(text).get("events", [])
         out = []
         for ev in extracted:
             lat, lon = geocode(ev.get("city") or ev.get("venue", ""), geo_cache)
@@ -241,6 +250,64 @@ Zprávy:
         return out
     except Exception as exc:
         print(f"[Gemini AI] Chyba: {exc}")
+        return []
+
+
+def fetch_ai_for_date_range(config: dict, geo_cache: dict, date_from: str, date_to: str) -> list[dict]:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        print("[Gemini Hledání] Přeskočeno – chybí GEMINI_API_KEY.")
+        return []
+
+    model = config.get("gemini_model", "gemini-3.5-flash-lite")
+    rules = "\n".join(f"- {r}" for r in config["national_teams_rules"])
+    clubs = ", ".join([c["name"] for c in config["espn_clubs"] + config["czech_clubs"]])
+    period_text = f"dne {date_from}" if date_from == date_to else f"v intervalu od {date_from} do {date_to}"
+
+    prompt = f"""Jsi sportovní a kulturní vyhledávač. Pomocí vyhledávání na internetu najdi reálné potvrzené akce konané {period_text}.
+
+Sledovaná pravidla a okruhy:
+{rules}
+- Sledované kluby: {clubs}
+
+Pravidla:
+1. Uváděj POUZE skutečně ověřené události, které se konají v rozmezí {date_from} až {date_to}. Nic si nevymýšlej.
+2. Zahrň významné sportovní turnaje, zápasy sledovaných reprezentací a klubů, a velké akce v halách v ČR, Bratislavě, Vídni, Linzi, Norimberku, Mnichově, Drážďanech a Lipsku.
+3. Vrať VÝHRADNĚ čistý platný JSON objekt (bez dalšího textu okolo) se strukturou {{"events": [...]}}.
+Každá položka musí mít pole:
+"title" (název akce v češtině), "date" (ISO YYYY-MM-DD nebo YYYY-MM-DDTHH:MM:SSZ),
+"category" ("Reprezentace" | "Český klub" | "Klub" | "Hala / Aréna" | "Velký turnaj"), "sport" (název sportu nebo "Kultura / Show"),
+"team_or_tag" (tým nebo aréna), "venue" (hala/stadion),
+"city" (město a stát pro geokódování, např. "Praha, Czechia"), "importance" (1-5), "url" (zdrojový odkaz nebo "").
+"""
+    try:
+        resp = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "tools": [{"google_search": {}}],
+            },
+            timeout=90,
+        )
+        body = resp.json()
+        if "candidates" not in body:
+            print(f"[Gemini Hledání] Neočekávaná odpověď API: {body}")
+            return []
+        text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
+        extracted = extract_json_object(text).get("events", [])
+        out = []
+        for ev in extracted:
+            ev_day = str(ev.get("date", ""))[:10]
+            if not ev_day or ev_day < date_from or ev_day > date_to:
+                continue
+            lat, lon = geocode(ev.get("city") or ev.get("venue", ""), geo_cache)
+            ev["lat"], ev["lon"] = lat, lon
+            ev["source"] = f"Vyhledávání ({date_from} až {date_to})"
+            out.append(ev)
+        print(f"[Gemini Hledání] Nalezeno {len(out)} akcí pro termín {date_from} až {date_to}.")
+        return out
+    except Exception as exc:
+        print(f"[Gemini Hledání] Chyba: {exc}")
         return []
 
 
@@ -283,10 +350,19 @@ def main() -> None:
     config = json.loads(Path("config.json").read_text(encoding="utf-8"))
     geo_cache = load_geo_cache()
 
+    date_from = os.getenv("SEARCH_DATE_FROM", "").strip()
+    date_to = os.getenv("SEARCH_DATE_TO", "").strip()
+
     all_events = []
-    all_events.extend(fetch_espn_clubs(config, geo_cache))
-    all_events.extend(fetch_czech_clubs(config, geo_cache))
-    all_events.extend(fetch_ai_national_teams_from_rss(config, geo_cache))
+    if date_from:
+        if not date_to:
+            date_to = date_from
+        print(f"Spouštím cílené vyhledávání pro termín {date_from} až {date_to}...")
+        all_events.extend(fetch_ai_for_date_range(config, geo_cache, date_from, date_to))
+    else:
+        all_events.extend(fetch_espn_clubs(config, geo_cache))
+        all_events.extend(fetch_czech_clubs(config, geo_cache))
+        all_events.extend(fetch_ai_national_teams_from_rss(config, geo_cache))
 
     final_events = enrich_and_deduplicate(all_events, config)
     save_geo_cache(geo_cache)
@@ -298,7 +374,7 @@ def main() -> None:
         "events": final_events,
     }
     EVENTS_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Hotovo: uloženo {len(final_events)} akcí do {EVENTS_FILE}.")
+    print(f"Hotovo: celkem uloženo {len(final_events)} akcí do {EVENTS_FILE}.")
 
 
 if __name__ == "__main__":
