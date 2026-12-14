@@ -1,0 +1,52 @@
+{
+  "gemini_model": "gemini-3.5-flash-lite",
+  "region_center": {
+    "name": "Tábor (střed regionu)",
+    "lat": 49.4144,
+    "lon": 14.6578,
+    "radius_km": 285
+  },
+  "home": {
+    "name": "Rokycany",
+    "lat": 49.7428,
+    "lon": 13.5946
+  },
+  "espn_clubs": [
+    { "name": "Arsenal", "sport": "Fotbal", "endpoints": ["soccer/eng.1/teams/359/schedule", "soccer/uefa.champions/teams/359/schedule"] },
+    { "name": "FC Barcelona", "sport": "Fotbal", "endpoints": ["soccer/esp.1/teams/83/schedule", "soccer/uefa.champions/teams/83/schedule"] },
+    { "name": "Minnesota Vikings", "sport": "Americký fotbal", "endpoints": ["football/nfl/teams/min/schedule"] },
+    { "name": "Golden State Warriors", "sport": "Basketbal", "endpoints": ["basketball/nba/teams/gs/schedule"] },
+    { "name": "Boston Bruins", "sport": "Hokej", "endpoints": ["hockey/nhl/teams/bos/schedule"] }
+  ],
+  "czech_clubs": [
+    { "name": "FC Viktoria Plzeň", "sport": "Fotbal", "thesportsdb_query": "Viktoria Plzen" },
+    { "name": "HC Škoda Plzeň", "sport": "Hokej", "thesportsdb_query": "HC Plzen" }
+  ],
+  "rss_feeds": [
+    "https://ct24.ceskatelevize.cz/rss/tema/sport-84313",
+    "https://www.sport.cz/rss2",
+    "https://isport.blesk.cz/rss"
+  ],
+  "national_teams_rules": [
+    "Česká hokejová reprezentace muži (MS, EHT, OH, velké turnaje a kvalifikace)",
+    "Česká hokejová reprezentace ženy (MS, WEHT, OH, kvalifikace)",
+    "Česká hokejová reprezentace U20 (MS U20, velké turnaje)",
+    "Česká hokejová reprezentace U18 (POUZE MS U18 a Hlinka Gretzky Cup)",
+    "Česká fotbalová reprezentace muži (MS, EURO, Liga národů, kvalifikace)",
+    "Česká fotbalová reprezentace ženy (MS, EURO, Liga národů, kvalifikace)",
+    "Česká fotbalová reprezentace U21 (EURO U21 a kvalifikace)",
+    "Česká fotbalová reprezentace U15-U19 (POUZE velké turnaje EURO, MS a jejich kvalifikace)",
+    "Česká tenisová reprezentace muži (Davis Cup, United Cup, kvalifikace a finále)",
+    "Česká tenisová reprezentace ženy (Billie Jean King Cup, United Cup, kvalifikace a finále)",
+    "Česká basketbalová reprezentace muži a ženy (MS, EuroBasket, kvalifikace)",
+    "Česká házenkářská reprezentace muži a ženy (MS, ME, kvalifikace)",
+    "Česká florbalová reprezentace muži a ženy (MS, EFT, kvalifikace)",
+    "Česká volejbalová reprezentace muži (MS, ME, VNL/Golden League, kvalifikace)",
+    "Česká volejbalová reprezentace žen (MS, ME, VNL/Golden League, kvalifikace)",
+    "Česká biatlonová reprezentace (Světový pohár, MS, ME)",
+    "Česká baseballová reprezentace (ME, World Baseball Classic, kvalifikace, Pražský baseballový týden)",
+    "FC Viktoria Plzeň (Chance Liga, MOL Cup, evropské poháry)",
+    "HC Škoda Plzeň (Tipsport extraliga)",
+    "Velké mezinárodní sportovní akce a koncerty v halách v ČR, Bratislavě, Vídni, Linzi, Norimberku, Mnichově, Drážďanech a Lipsku"
+  ]
+}
