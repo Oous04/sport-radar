@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
+    inputs:
+      date_from:
+        description: "Budoucí datum OD (RRRR-MM-DD, prázdné = běžný denní sběr)"
+        required: false
+        default: ""
+        type: string
+      date_to:
+        description: "Budoucí datum DO (RRRR-MM-DD, prázdné = jen jeden den z pole OD)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -20,6 +31,8 @@ jobs:
       - name: Spustit sběr událostí
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEARCH_DATE_FROM: ${{ inputs.date_from }}
+          SEARCH_DATE_TO: ${{ inputs.date_to }}
         run: python collector.py
       - name: Uložit aktualizovaná data
         run: |
