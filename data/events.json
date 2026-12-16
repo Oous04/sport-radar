@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T20:08:45.257331+00:00",
+  "updated_at": "2026-12-16T00:02:50.564764+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,24 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Golden State Warriors at Memphis Grizzlies",
-      "date": "2026-12-15T01:00Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "FedExForum",
-      "city": "Memphis",
-      "lat": 35.146026,
-      "lon": -90.0517786,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910110/warriors-grizzlies",
-      "id": "c20261724e84",
-      "distance_center_km": 8052.3,
-      "distance_home_km": 7968.3,
-      "in_radius": false
-    },
     {
       "title": "Florida Panthers at Boston Bruins",
       "date": "2026-12-16T00:00Z",
@@ -266,7 +248,7 @@
     },
     {
       "title": "Washington Commanders at Minnesota Vikings",
-      "date": "2026-12-27T05:00Z",
+      "date": "2026-12-27T01:00Z",
       "category": "Klub",
       "sport": "Americký fotbal",
       "team_or_tag": "Minnesota Vikings",
