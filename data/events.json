@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T15:06:45.820359+00:00",
+  "updated_at": "2026-12-17T10:46:58.458607+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,24 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Florida Panthers at Boston Bruins",
-      "date": "2026-12-16T00:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "TD Garden",
-      "city": "Boston",
-      "lat": 42.3588336,
-      "lon": -71.0578303,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892931/panthers-bruins",
-      "id": "2238a2791497",
-      "distance_center_km": 6315.6,
-      "distance_home_km": 6230.8,
-      "in_radius": false
-    },
     {
       "title": "Golden State Warriors at Indiana Pacers",
       "date": "2026-12-17T00:00Z",
