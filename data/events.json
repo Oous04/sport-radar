@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T10:46:58.458607+00:00",
+  "updated_at": "2026-12-18T10:21:14.953747+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,24 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Golden State Warriors at Indiana Pacers",
-      "date": "2026-12-17T00:00Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "Gainbridge Fieldhouse",
-      "city": "Indianapolis",
-      "lat": 39.7683331,
-      "lon": -86.1583502,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910120/warriors-pacers",
-      "id": "9eebc31cd914",
-      "distance_center_km": 7441.6,
-      "distance_home_km": 7357.7,
-      "in_radius": false
-    },
     {
       "title": "St. Louis Blues at Boston Bruins",
       "date": "2026-12-18T00:00Z",
