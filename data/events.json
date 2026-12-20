@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T09:52:55.637831+00:00",
+  "updated_at": "2026-12-20T09:56:17.146516+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,42 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Golden State Warriors at Toronto Raptors",
-      "date": "2026-12-19T00:00Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "Scotiabank Arena",
-      "city": "Toronto",
-      "lat": 43.6534817,
-      "lon": -79.3839347,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910139/warriors-raptors",
-      "id": "2612c3f94979",
-      "distance_center_km": 6737.3,
-      "distance_home_km": 6653.3,
-      "in_radius": false
-    },
-    {
-      "title": "Boston Bruins at New Jersey Devils",
-      "date": "2026-12-19T17:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "Prudential Center",
-      "city": "Newark",
-      "lat": 40.735657,
-      "lon": -74.1723667,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892961/bruins-devils",
-      "id": "c1452d5f19d9",
-      "distance_center_km": 6630.1,
-      "distance_home_km": 6545.2,
-      "in_radius": false
-    },
     {
       "title": "Philadelphia Flyers at Boston Bruins",
       "date": "2026-12-20T18:00Z",
