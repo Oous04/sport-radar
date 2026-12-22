@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:32:09.807090+00:00",
+  "updated_at": "2026-12-22T11:00:38.347001+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,42 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Golden State Warriors at Milwaukee Bucks",
-      "date": "2026-12-21T01:00Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "Fiserv Forum",
-      "city": "Milwaukee",
-      "lat": 43.0386475,
-      "lon": -87.9090751,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910157/warriors-bucks",
-      "id": "e393e3812710",
-      "distance_center_km": 7282.2,
-      "distance_home_km": 7199.3,
-      "in_radius": false
-    },
-    {
-      "title": "Detroit Lions at Minnesota Vikings",
-      "date": "2026-12-21T01:20Z",
-      "category": "Klub",
-      "sport": "Americký fotbal",
-      "team_or_tag": "Minnesota Vikings",
-      "venue": "U.S. Bank Stadium",
-      "city": "Minneapolis",
-      "lat": 44.9772995,
-      "lon": -93.2654692,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873138/lions-vikings",
-      "id": "86fb217cf434",
-      "distance_center_km": 7419.4,
-      "distance_home_km": 7338.2,
-      "in_radius": false
-    },
     {
       "title": "Boston Bruins at New York Islanders",
       "date": "2026-12-23T00:00Z",
