@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:12:16.378775+00:00",
+  "updated_at": "2026-12-24T11:11:50.503172+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,42 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Boston Bruins at New York Islanders",
-      "date": "2026-12-23T00:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "UBS Arena",
-      "city": "Elmont",
-      "lat": 40.7053335,
-      "lon": -73.7078294,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892984/bruins-islanders",
-      "id": "232710a787a5",
-      "distance_center_km": 6602.7,
-      "distance_home_km": 6517.9,
-      "in_radius": false
-    },
-    {
-      "title": "Dallas Mavericks at Golden State Warriors",
-      "date": "2026-12-23T03:30Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "Chase Center",
-      "city": "San Francisco",
-      "lat": 37.768,
-      "lon": -122.3877,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910171/mavericks-warriors",
-      "id": "728dd301d536",
-      "distance_center_km": 9441.5,
-      "distance_home_km": 9369.1,
-      "in_radius": false
-    },
     {
       "title": "Golden State Warriors at LA Clippers",
       "date": "2026-12-24T03:30Z",
