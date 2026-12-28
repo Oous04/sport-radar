@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T10:57:40.428135+00:00",
+  "updated_at": "2026-12-28T12:50:01.119621+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,42 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "New York Islanders at Boston Bruins",
-      "date": "2026-12-27T00:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "TD Garden",
-      "city": "Boston",
-      "lat": 42.3588336,
-      "lon": -71.0578303,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892995/islanders-bruins",
-      "id": "e58570cced96",
-      "distance_center_km": 6315.6,
-      "distance_home_km": 6230.8,
-      "in_radius": false
-    },
-    {
-      "title": "Washington Commanders at Minnesota Vikings",
-      "date": "2026-12-27T01:00Z",
-      "category": "Klub",
-      "sport": "Americký fotbal",
-      "team_or_tag": "Minnesota Vikings",
-      "venue": "U.S. Bank Stadium",
-      "city": "Minneapolis",
-      "lat": 44.9772995,
-      "lon": -93.2654692,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873147/commanders-vikings",
-      "id": "c5f2e8ddc472",
-      "distance_center_km": 7419.4,
-      "distance_home_km": 7338.2,
-      "in_radius": false
-    },
     {
       "title": "Boston Bruins at New Jersey Devils",
       "date": "2026-12-28T00:00Z",
