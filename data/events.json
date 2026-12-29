@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:50:01.119621+00:00",
+  "updated_at": "2026-12-29T12:01:47.489798+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,42 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Boston Bruins at New Jersey Devils",
-      "date": "2026-12-28T00:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "Prudential Center",
-      "city": "Newark",
-      "lat": 40.735657,
-      "lon": -74.1723667,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401893009/bruins-devils",
-      "id": "a46e2bffa104",
-      "distance_center_km": 6630.1,
-      "distance_home_km": 6545.2,
-      "in_radius": false
-    },
-    {
-      "title": "Minnesota Timberwolves at Golden State Warriors",
-      "date": "2026-12-28T01:30Z",
-      "category": "Klub",
-      "sport": "Basketbal",
-      "team_or_tag": "Golden State Warriors",
-      "venue": "Chase Center",
-      "city": "San Francisco",
-      "lat": 37.768,
-      "lon": -122.3877,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910204/timberwolves-warriors",
-      "id": "37e58973b2df",
-      "distance_center_km": 9441.5,
-      "distance_home_km": 9369.1,
-      "in_radius": false
-    },
     {
       "title": "Golden State Warriors at Phoenix Suns",
       "date": "2026-12-29T02:00Z",
