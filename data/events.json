@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T12:12:51.902076+00:00",
+  "updated_at": "2027-01-02T11:06:33.481273+00:00",
   "region_center": {
     "name": "Tábor (střed regionu)",
     "lat": 49.4144,
@@ -12,24 +12,6 @@
     "lon": 13.5946
   },
   "events": [
-    {
-      "title": "Boston Bruins at Chicago Blackhawks",
-      "date": "2027-01-01T20:00Z",
-      "category": "Klub",
-      "sport": "Hokej",
-      "team_or_tag": "Boston Bruins",
-      "venue": "United Center",
-      "city": "Chicago",
-      "lat": 41.8755616,
-      "lon": -87.6244212,
-      "importance": 4,
-      "source": "ESPN",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401893043/bruins-blackhawks",
-      "id": "159967e3a881",
-      "distance_center_km": 7358.7,
-      "distance_home_km": 7275.5,
-      "in_radius": false
-    },
     {
       "title": "Boston Bruins at Columbus Blue Jackets",
       "date": "2027-01-03T00:00Z",
